@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { targetDate } from "../Components/timer/Index";
 
 type RegistrationContextType = {
   open: boolean;
@@ -14,7 +15,24 @@ const RegistrationContext = createContext<RegistrationContextType>({
 });
 
 export const RegistrationProvider = ({ children }: { children: ReactNode }) => {
-  const [open, setOpen] = useState(true);
+  // Compute initial value inline so there's no "open" flash after the deadline
+  const [open, setOpen] = useState(() => new Date() < targetDate);
+
+  useEffect(() => {
+    // If already closed, nothing to do
+    if (!open) return;
+
+    // Set a timer to close registration exactly when the deadline hits
+    const msUntilClose = targetDate.getTime() - Date.now();
+    if (msUntilClose <= 0) {
+      setOpen(false);
+      return;
+    }
+
+    const timeout = setTimeout(() => setOpen(false), msUntilClose);
+    return () => clearTimeout(timeout);
+  }, [open]);
+
   return (
     <RegistrationContext.Provider value={{ open, setOpen }}>
       {children}
