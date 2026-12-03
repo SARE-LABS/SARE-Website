@@ -43,3 +43,8 @@ next-env.d.ts
 
 CLAUDE.md
 AGENTS.md
+
+send-workshop-day.js
+send-rejection-email.js
+send-qna-invite.js
+email-preview.html

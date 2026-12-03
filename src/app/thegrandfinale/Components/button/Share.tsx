@@ -1,11 +1,14 @@
 "use client";
 
+import { useRegistration } from "../../context/RegistrationContext";
 import { useToast } from "../../context/ToastContext";
 
 export const ShareButton = () => {
   const { showToast } = useToast();
+  const { open } = useRegistration();
 
   const handleShare = async () => {
+    if (!open) return;
     const urlToCopy = "https://www.sarengineers.com/thegrandfinale";
 
     try {
@@ -31,9 +34,16 @@ export const ShareButton = () => {
   };
 
   return (
-    <div
-      onClick={handleShare}
-      className="border-[#4B5563] border-[2px] text-[#4B5563] font-bold py-2 md:px-4 px-10 cursor-pointer rounded-full flex items-center gap-1 hover:bg-[#4B5563] hover:text-white transition-colors duration-200"
+    <button
+      type="button"
+      onClick={open ? handleShare : undefined}
+      disabled={!open}
+      className={
+        "border-[#4B5563] border-[2px] text-[#4B5563] font-bold py-2 md:px-4 px-10 rounded-full flex items-center gap-1 transition-colors duration-200 " +
+        (open
+          ? "cursor-pointer hover:bg-[#4B5563] hover:text-white"
+          : "opacity-50 cursor-not-allowed")
+      }
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -51,6 +61,6 @@ export const ShareButton = () => {
         />
       </svg>
       <span className=" text-[14px] md:text-[15px] ">Share</span>
-    </div>
+    </button>
   );
 };

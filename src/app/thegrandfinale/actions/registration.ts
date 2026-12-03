@@ -29,12 +29,18 @@ async function getGoogleAuth() {
   return auth.getClient();
 }
 
+const REGISTRATION_DEADLINE = "2026-11-14T10:00:00";
+
 export async function registerParticipant(formData: {
   fullName: string;
   email: string;
   phone: string;
   location?: string;
 }) {
+  // Server-side deadline guard to prevents submissions even if the client is bypassed
+  if (new Date() >= new Date(REGISTRATION_DEADLINE)) {
+    return { success: false, message: "Registration is closed." };
+  }
   const {
     MY_GMAIL_USER,
     GMAIL_APP_PASSWORD,

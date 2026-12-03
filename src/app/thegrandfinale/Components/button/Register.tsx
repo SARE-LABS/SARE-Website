@@ -8,6 +8,7 @@ export const RegisterButton = () => {
 
   return (
     <button
+      type="button"
       onClick={open ? openModal : undefined}
       disabled={!open}
       className={
