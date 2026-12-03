@@ -811,6 +811,9 @@ const WHATSAPP_LINK =
   "https://chat.whatsapp.com/J90Z22acjjK6MWWX8KPCaP";
 const CALENDAR_LINK =
   process.env.CALENDAR_LINK || "https://calendar.app.google/4dRGyvSUPPgvhMpAA";
+const EVENT_PHOTOS_LINK =
+  process.env.EVENT_PHOTOS_LINK ||
+  "https://drive.google.com/drive/u/0/folders/1Q31LzfOae4cqGB1Xp_JvnX_CcD7kAjYi?usp=drive_link";
 
 // IMAGE CONFIGURATION & ASSETS
 
@@ -857,10 +860,10 @@ const EMAIL_IMAGES = {
   MEKAMON_ROBOT: {
     cid: "mekamon_robot",
     label: "MEKAMON ROBOT",
-    filename: "Mekamon Robot.png",
+    filename: "Mekamon Robot.jpg",
     localPath: path.join(__dirname, "public", "images", "email", "Mekamon.png"),
     previewUrl: "public/images/email/Mekamon%20Robot.png",
-    envUrl: process.env.EMAIL_MEKAMON_IMAGE || "https://iili.io/nbY5hDg.png",
+    envUrl: process.env.EMAIL_MEKAMON_IMAGE || "https://iili.io/onN9tNj.jpg",
     extraStyle: "border: 1px solid #e2e8f0;",
   },
   PROTOTYPE_BUILDER: {
@@ -974,6 +977,77 @@ const EMAIL_IMAGES = {
     envUrl: process.env.EMAIL_SHERIFF_IMAGE || "https://iili.io/ntjnzmP.png",
     extraStyle: "border: 1px solid #bae6fd;",
   },
+  FULL_GROUP_PHOTO: {
+    cid: "full_group_photo",
+    label: "FULL GROUP PHOTO",
+    filename: "full-group-photo.jpg",
+    localPath: path.join(
+      __dirname,
+      "public",
+      "images",
+      "email",
+      "full-group-photo.jpg"
+    ),
+    previewUrl: "public/images/email/full-group-photo.jpg",
+    envUrl: process.env.EMAIL_FULL_GROUP_IMAGE || "https://iili.io/onwrtwu.jpg",
+    extraStyle: "border: 1px solid #e2e8f0;",
+  },
+  DRONE: {
+    cid: "drone",
+    label: "DRONE",
+    filename: "drone.jpg",
+    localPath: path.join(__dirname, "public", "images", "email", "drone.jpg"),
+    previewUrl: "public/images/email/drone.jpg",
+    envUrl: process.env.EMAIL_DRONE_IMAGE || "https://iili.io/onwi6xe.jpg",
+    extraStyle: "border: 1px solid #e2e8f0;",
+  },
+  BOMB_DISPOSAL_ROBOT: {
+    cid: "bomb_disposal_robot",
+    label: "BOMB DISPOSAL ROBOT",
+    filename: "bomb-disposal-robot.jpg",
+    localPath: path.join(
+      __dirname,
+      "public",
+      "images",
+      "email",
+      "bomb-disposal-robot.jpg"
+    ),
+    previewUrl: "public/images/email/bomb-disposal-robot.jpg",
+    envUrl:
+      process.env.EMAIL_BOMB_DISPOSAL_IMAGE || "https://iili.io/onwLITP.jpg",
+    extraStyle: "border: 1px solid #e2e8f0;",
+  },
+  KEYNOTE_SPEAKER_COLLAGE: {
+    cid: "keynote_speaker_collage",
+    label: "KEYNOTE / SPEAKER / GRAND BUILD COLLAGE",
+    filename: "keynote-speaker-collage.jpg",
+    localPath: path.join(
+      __dirname,
+      "public",
+      "images",
+      "email",
+      "keynote-speaker-collage.jpg"
+    ),
+    previewUrl: "public/images/email/keynote-speaker-collage.jpg",
+    envUrl:
+      process.env.EMAIL_KEYNOTE_COLLAGE_IMAGE || "https://iili.io/onwQCVn.jpg",
+    extraStyle: "border: 1px solid #e2e8f0;",
+  },
+  BEST_EVENT_PHOTO: {
+    cid: "best_event_photo",
+    label: "BEST EVENT PHOTO",
+    filename: "best-event-photo.jpg",
+    localPath: path.join(
+      __dirname,
+      "public",
+      "images",
+      "email",
+      "best-event-photo.jpg"
+    ),
+    previewUrl: "public/images/email/best-event-photo.jpg",
+    envUrl: process.env.EMAIL_BEST_EVENT_IMAGE || "https://iili.io/onwQVRV.jpg",
+    extraStyle: "border: 1px solid #e2e8f0;",
+  },
 };
 
 // Helper to get image attachments for nodemailer when sending
@@ -1025,7 +1099,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // EMAIL HTML TEMPLATE GENERATOR
 function generateEmailHtml({ fullName, forEmailSend = false }) {
   const firstName = fullName ? fullName.trim().split(" ")[0] : "Builder";
-  const subject = "Today is The Grand Finale - CTRL LABS 2026";
+  const subject = "The Grand Finale Was One for the Books - CTRL LABS 2026";
 
   // Helper for rendering image banners cleanly
   const renderBanner = (imgKey, label) => {
@@ -1050,7 +1124,7 @@ function generateEmailHtml({ fullName, forEmailSend = false }) {
     if (src) {
       return `
         <div style="margin: 0 0 16px 0;">
-          <img src="${src}" alt="${label}" style="width: 100%; max-width: 536px; height: auto; border-radius: 8px; display: block; border: 1px solid #e2e8f0; ${img.extraStyle || ""}" />
+          <img src="${src}" alt="${label}" style="width: 100%; max-width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid #e2e8f0; ${img.extraStyle || ""}" />
         </div>
       `;
     }
@@ -1089,16 +1163,22 @@ function generateEmailHtml({ fullName, forEmailSend = false }) {
 
   <!-- PREHEADER -->
   <div style="display: none; font-size: 1px; color: #f8fafc; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
-    The Grand Finale is today. Here is the full order of programme.
+    On 14 November, we brought CTRL LABS to life at the NLNG, University of Ibadan.
   </div>
 
   <!-- EMAIL OUTER CONTAINER -->
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f8fafc; width: 100%; padding: 48px 12px;">
     <tr>
       <td align="center">
-        
+
+        <!--[if mso]>
+        <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+        <td>
+        <![endif]-->
+
         <!-- EDITORIAL CARD -->
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 560px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 640px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0;">
           <tr>
             <td style="padding: 40px 36px 44px 36px;">
 
@@ -1107,108 +1187,146 @@ function generateEmailHtml({ fullName, forEmailSend = false }) {
                 Hey ${firstName},
               </p>
 
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 20px 0;">
-                The wait is over. The robots, the builds, the speakers and everything we have been teasing for weeks all come together in one place.
-              </p>
-
               <!-- HERO HEADLINE -->
-              <h1 style="margin: 0 0 16px 0; font-size: 26px; font-weight: 800; color: #0f172a; letter-spacing: -0.6px; line-height: 1.25;">
-                TODAY.
+              <h1 style="margin: 0 0 20px 0; font-size: 24px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; line-height: 1.25;">
+                THE GRAND FINALE WAS ONE FOR THE BOOKS.
               </h1>
 
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 20px 0;">
-                The Grand Finale is happening today.
+              <!-- IMAGE 1: FULL GROUP PHOTO -->
+              ${renderBanner("FULL_GROUP_PHOTO", "Full Group Photo")}
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 12px 0;">
+                On 14 November, we brought CTRL LABS to life at the NLNG, University of Ibadan.
               </p>
 
-              <!-- IMAGE 1: HERO POSTER -->
-              ${renderBanner("HERO_POSTER", "Grand Finale")}
-
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 24px 0;">
-                There is nothing left to tease.<br>
-                All that is left is for you to walk in.
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 16px 0;">
+                And what a day it was.
               </p>
 
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 12px 0;">
+                From the moment everyone walked in, it was a day of <strong style="color: #0f172a;">building, learning, playing, competing and connecting.</strong>
+              </p>
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 28px 0;">
+                There was a lot happening in one room.
+              </p>
+
+              <!-- SECTION: THE ROBOTS -->
               <h2 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 800; color: #0f172a; letter-spacing: 0.2px; text-transform: uppercase;">
-                ORDER OF PROGRAMME
+                AND YES, THE ROBOTS WERE THERE.
               </h2>
 
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 16px 0;">
-                Here is how the day will run, from the keynote to the celebration. Have a look so you know exactly what to expect.
+              <!-- IMAGE 2: DRONE -->
+              ${renderBanner("DRONE", "Drone")}
+
+              <p style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 20px 0;">
+                A DRONE.
               </p>
 
-              <!-- IMAGE 2: ORDER OF PROGRAMME -->
-              ${renderBanner("ORDER_OF_PROGRAMME", "Order of Programme")}
+              <!-- IMAGE 3: BOMB DISPOSAL ROBOT -->
+              ${renderBanner("BOMB_DISPOSAL_ROBOT", "Bomb Disposal Robot")}
 
-              <h2 style="margin: 28px 0 14px 0; font-size: 16px; font-weight: 800; color: #0f172a; letter-spacing: 0.2px; text-transform: uppercase;">
-                EVENT DETAILS
+              <p style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 20px 0;">
+                A BOMB DISPOSAL ROBOT.
+              </p>
+
+              <!-- IMAGE 4: MEKAMON ROBOT -->
+              ${renderBanner("MEKAMON_ROBOT", "Mekamon Robot")}
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 4px 0;">
+                And, of course...
+              </p>
+
+              <p style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 16px 0;">
+                MEKAMON.
+              </p>
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 12px 0;">
+                Through our partnership with Awarri, attendees got to interact with the Mekamon robots and get a closer look at the engineering behind them.
+              </p>
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 28px 0;">
+                It was one of those moments where you could see the excitement on people's faces before they even started asking questions.
+              </p>
+
+              <!-- SECTION: ONLY PART OF IT -->
+              <h2 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 800; color: #0f172a; letter-spacing: 0.2px; text-transform: uppercase;">
+                BUT THE ROBOTS WERE ONLY PART OF IT.
               </h2>
 
-              <!-- EVENT DETAILS -->
-              <p style="font-size: 16px; font-weight: 800; color: #0f172a; line-height: 1.6; margin: 0 0 24px 0;">
-                NLNG, UNIVERSITY OF IBADAN<br>
-                14 NOVEMBER 2026<br>
-                10:00 AM
+              <!-- IMAGE 5: KEYNOTE / SPEAKER / GRAND BUILD COLLAGE -->
+              ${renderBanner("KEYNOTE_SPEAKER_COLLAGE", "Keynote / Speaker / Grand Build Collage")}
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 12px 0;">
+                We had conversations around technology and product development, hands-on building, mindfulness and robotics, games, activities and a whole lot of people getting involved.
               </p>
 
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 4px 0;">
-                If you are on your way, see you shortly.
-              </p>
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 4px 0;">
-                If you have not left yet, come now.
-              </p>
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 4px 0;">
-                Come ready to build.
-              </p>
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 20px 0;">
-                Come ready to meet people, and bring your energy.
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 12px 0;">
+                And somewhere in the middle of all that, we had the <strong style="color: #0f172a;">Grand Build.</strong>
               </p>
 
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 16px 0;">
-                Have a friend who has not registered? Tell them to come along and register.
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 12px 0;">
+                People got to work together, get their hands dirty and actually build.
               </p>
 
-              <!-- INVITE A FRIEND BUTTON -->
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 24px;">
-                <tr>
-                  <td style="border-radius: 6px; background-color: #0f172a;">
-                    <a href="${REGISTRATION_LINK}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 13px 24px; font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 6px; letter-spacing: 0.2px;">
-                      INVITE A FRIEND / REGISTER
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 16px 0;">
-                For live updates and directions on the day, join the Grand Finale WhatsApp group.
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 8px 0;">
+                That is what CTRL LABS is about.
               </p>
 
-              <!-- JOIN THE WHATSAPP GROUP BUTTON -->
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 28px;">
-                <tr>
-                  <td style="border-radius: 6px; background-color: #15803d;">
-                    <a href="${WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 13px 24px; font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 6px; letter-spacing: 0.2px;">
-                      JOIN THE WHATSAPP GROUP
-                    </a>
-                  </td>
-                </tr>
-              </table>
+              <p style="font-size: 15px; font-weight: 700; color: #0f172a; line-height: 1.6; margin: 0 0 28px 0;">
+                Not just talking about technology. Actually getting your hands on it.
+              </p>
 
-              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 14px 0;">
-                The emails are no longer previews.
+              <!-- SECTION: PICTURES -->
+              <h2 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 800; color: #0f172a; letter-spacing: 0.2px; text-transform: uppercase;">
+                NOW, LET'S TALK PICTURES.
+              </h2>
+
+              <!-- IMAGE 6: BEST EVENT PHOTO -->
+              ${renderBanner("BEST_EVENT_PHOTO", "Best Event Photo")}
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 12px 0;">
+                We know there are plenty of moments from the day that we couldn't possibly fit into one email.
+              </p>
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 12px 0;">
+                So, we've put all the event pictures together.
               </p>
 
               <p style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 20px 0;">
-                Today, we build.
+                Find yourself. Find your friends. Save your favourites.
               </p>
 
-              <p style="font-size: 15px; line-height: 1.6; color: #0f172a; font-weight: 700; margin: 0 0 4px 0;">
-                See you at the Grand Finale.
+              <!-- VIEW ALL EVENT PHOTOS BUTTON -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 28px;">
+                <tr>
+                  <td style="border-radius: 6px; background-color: #0f172a;">
+                    <a href="${EVENT_PHOTOS_LINK}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 13px 24px; font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 6px; letter-spacing: 0.2px;">
+                      VIEW ALL EVENT PHOTOS
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 12px 0;">
+                Thank you to everyone who came out and made the Grand Finale what it was.
+              </p>
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 16px 0;">
+                We hope you had as much fun as we did.
+              </p>
+
+              <p style="font-size: 15px; line-height: 1.75; color: #334155; margin: 0 0 8px 0;">
+                And now that December is here...
+              </p>
+
+              <p style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 20px 0;">
+                We're already thinking about what's next.
               </p>
 
               <p style="font-size: 14.5px; font-weight: 600; color: #0f172a; margin: 0 0 32px 0;">
                 Come Build. Come Vibe. Come CTRL the Future.
               </p>
-
 
               <!-- SIGN-OFF -->
               <div style="border-top: 1px solid #f1f5f9; padding-top: 24px;">
@@ -1228,7 +1346,7 @@ function generateEmailHtml({ fullName, forEmailSend = false }) {
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td style="font-size: 12.5px; color: #64748b;">
-                    Questions or directions? 
+                    Questions or feedback?
                     <a href="${WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" style="color: #0f172a; font-weight: 600; text-decoration: underline;">
                       Join the WhatsApp Community
                     </a>
@@ -1244,6 +1362,12 @@ function generateEmailHtml({ fullName, forEmailSend = false }) {
           </tr>
 
         </table>
+
+        <!--[if mso]>
+        </td>
+        </tr>
+        </table>
+        <![endif]-->
 
       </td>
     </tr>

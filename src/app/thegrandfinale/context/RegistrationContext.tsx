@@ -9,20 +9,18 @@ type RegistrationContextType = {
   setOpen: (v: boolean) => void;
 };
 
-const RegistrationContext = createContext<RegistrationContextType>({
-  open: true,
-  setOpen: () => {},
-});
+const RegistrationContext = createContext<RegistrationContextType | undefined>(
+  undefined
+);
 
 export const RegistrationProvider = ({ children }: { children: ReactNode }) => {
-  // Compute initial value inline so there's no "open" flash after the deadline
+  // compute initial value inline so there's no "open" flash after the deadline
   const [open, setOpen] = useState(() => new Date() < targetDate);
 
   useEffect(() => {
-    // If already closed, nothing to do
     if (!open) return;
 
-    // Set a timer to close registration exactly when the deadline hits
+    // a timer to close registration exactly when the deadline hits
     const msUntilClose = targetDate.getTime() - Date.now();
     if (msUntilClose <= 0) {
       setOpen(false);
@@ -40,4 +38,12 @@ export const RegistrationProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export const useRegistration = () => useContext(RegistrationContext);
+export const useRegistration = () => {
+  const context = useContext(RegistrationContext);
+  if (context === undefined) {
+    throw new Error(
+      "useRegistration must be used within a RegistrationProvider"
+    );
+  }
+  return context;
+};
